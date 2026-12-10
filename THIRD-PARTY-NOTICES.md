@@ -12,3 +12,10 @@
 - **Faster Whisper base multilingual**: [Systran’s MIT model package](https://huggingface.co/Systran/faster-whisper-base/tree/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66), originally OpenAI’s [MIT Whisper](https://github.com/openai/whisper). Exact published revision and file hashes are pinned.
 
 The release manifest must sign the exact SHA-256 and size for both our separately cacheable ZIPs and every directly fetched publisher component. Changes require a fresh provenance and license review. No media is sent to any remote processing service.
+
+## Browser tools
+
+- [Lucide](https://lucide.dev/) icons: ISC, with Feather MIT attributions; included in the app HTML.
+- [Torcado cleanEdge](https://torcado.com/cleanEdge/): MIT; the shader carries its upstream notice.
+- [xBRjs](https://github.com/joseprio/xBRjs), [UPNG.js](https://github.com/photopea/UPNG.js), [pako](https://github.com/nodeca/pako) and [omggif](https://github.com/deanm/omggif): bundled with their licenses and notices as applicable.
+- [Scale2x](https://www.scale2x.it/algorithm): independently implemented from the published algorithm, with attribution to the Scale2x and EPX lineage.
