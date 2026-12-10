@@ -1,12 +1,26 @@
 <p align="center"><img src="media/banner.png" alt="Converter O’Matic. Local media tools for Windows, with a preview of the actual app." width="100%"></p>
 
-<p align="center"><img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-c4ff72?style=flat-square"> <img alt="Release in verification" src="https://img.shields.io/badge/release-in%20verification-4d5664?style=flat-square"></p>
+<p align="center">
+  <a href="https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases/latest"><img alt="Latest stable version" src="https://img.shields.io/github/v/release/AlbertinoTheCoder/Converter-OMatic-Releases?sort=semver&amp;style=flat-square&amp;label=stable&amp;color=c4ff72"></a>
+  <a href="https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases"><img alt="GitHub release asset downloads" src="https://img.shields.io/github/downloads/AlbertinoTheCoder/Converter-OMatic-Releases/total?style=flat-square&amp;label=asset%20downloads&amp;color=c4ff72"></a>
+  <img alt="Windows 10 and 11 x64" src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-c4ff72?style=flat-square">
+  <a href="https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases"><img alt="GitHub releases" src="https://img.shields.io/badge/releases-GitHub-4d5664?style=flat-square&amp;logo=github"></a>
+</p>
 
 **Convert, edit and inspect media on your PC.** Converter O’Matic runs in your browser, backed by a local Windows app. It does not upload your files to a processing service, even for AI upscaling or vocal isolation.
 
-## Windows installer
+## Install with one command
 
-The first signed Windows release is still being verified. There is no public installer yet. Verified builds will appear under [Releases](https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases).
+Open **PowerShell** and paste:
+
+```powershell
+$p=Join-Path $env:TEMP ('converter-omatic-'+[guid]::NewGuid()+'.ps1'); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases/download/v1.0.0/Install.ps1' -OutFile $p -ErrorAction Stop; if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'DC052BAA947550261903C461EAC931FADB709C87B762297DC799B26FEBDB6DB8'){throw 'Installer checksum mismatch'}; & ([ScriptBlock]::Create([IO.File]::ReadAllText($p))) -BootstrapPath $p } finally { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
+```
+
+The command verifies the installer before running it. The first install downloads about 620 MB; later updates reuse unchanged dependencies and models. Installation adds a **Converter O’Matic** desktop shortcut; double-click it to open the app in your default browser. No GitHub account or developer tools required.
+
+| [Latest stable release](https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases/latest) | [Changelog](CHANGELOG.md) | [Third-party notices](THIRD-PARTY-NOTICES.md) |
+| :--- | :--- | :--- |
 
 ## See it in action
 
