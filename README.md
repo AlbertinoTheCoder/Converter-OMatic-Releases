@@ -14,7 +14,7 @@
 Open **PowerShell** and paste:
 
 ```powershell
-$p=Join-Path $env:TEMP ('converter-omatic-'+[guid]::NewGuid()+'.ps1'); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases/download/v1.0.0/Install.ps1' -OutFile $p -ErrorAction Stop; if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'DC052BAA947550261903C461EAC931FADB709C87B762297DC799B26FEBDB6DB8'){throw 'Installer checksum mismatch'}; & ([ScriptBlock]::Create([IO.File]::ReadAllText($p))) -BootstrapPath $p } finally { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
+$p=Join-Path $env:TEMP ('converter-omatic-'+[guid]::NewGuid()+'.ps1'); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases/download/v1.0.1/Install.ps1' -OutFile $p -ErrorAction Stop; if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '4855D07CAD39FAD52E33A44D7CF485A37B6A393E7448967893174C3389CD44C8'){throw 'Installer checksum mismatch'}; & ([ScriptBlock]::Create([IO.File]::ReadAllText($p))) -BootstrapPath $p } finally { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
 ```
 
 The command verifies the installer before running it. The first install downloads about 620 MB; later updates reuse unchanged dependencies and models. Installation adds a **Converter O’Matic** desktop shortcut; double-click it to open the app in your default browser. No GitHub account or developer tools required.

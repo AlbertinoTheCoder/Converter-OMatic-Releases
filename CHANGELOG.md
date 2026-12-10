@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Load saved preferences without running hardware diagnostics on app launch.
+- Avoid slow local connection retries in fresh Windows installs.
+- Keep existing settings, history, and model files when updating.
+
 ## 1.0.0
 
 First packaged Windows release.
