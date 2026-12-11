@@ -14,10 +14,10 @@
 Open **PowerShell** and paste:
 
 ```powershell
-$p=Join-Path $env:TEMP ('converter-omatic-'+[guid]::NewGuid()+'.ps1'); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases/download/v1.0.1/Install.ps1' -OutFile $p -ErrorAction Stop; if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '4855D07CAD39FAD52E33A44D7CF485A37B6A393E7448967893174C3389CD44C8'){throw 'Installer checksum mismatch'}; & ([ScriptBlock]::Create([IO.File]::ReadAllText($p))) -BootstrapPath $p } finally { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
+$p=Join-Path $env:TEMP ('converter-omatic-'+[guid]::NewGuid()+'.ps1'); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases/download/v1.0.2/Install.ps1' -OutFile $p -ErrorAction Stop; if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '4855D07CAD39FAD52E33A44D7CF485A37B6A393E7448967893174C3389CD44C8'){throw 'Installer checksum mismatch'}; & ([ScriptBlock]::Create([IO.File]::ReadAllText($p))) -BootstrapPath $p } finally { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
 ```
 
-The command verifies the installer before running it. The first install downloads about 620 MB; later updates reuse unchanged dependencies and models. Installation adds a **Converter O’Matic** desktop shortcut; double-click it to open the app in your default browser. No GitHub account or developer tools required.
+The command verifies the installer before running it. The first install downloads about 983 MB, including the offline AI models. Later updates reuse unchanged files. Installation adds a **Converter O’Matic** desktop shortcut; double-click it to open the app in your default browser. No GitHub account or developer tools required.
 
 | [Latest stable release](https://github.com/AlbertinoTheCoder/Converter-OMatic-Releases/releases/latest) | [Changelog](CHANGELOG.md) | [Third-party notices](THIRD-PARTY-NOTICES.md) |
 | :--- | :--- | :--- |
@@ -50,21 +50,21 @@ All screenshots and demos show the real app. The sample media was created for th
 | **Edit video** | Trim with lossless or frame-accurate options, merge clips, and make GIFs. |
 | **Work with audio** | Extract an audio track, reduce background noise, or isolate vocals and backing tracks with local AI. Preview before and after cleanup. |
 | **Restore images or preserve pixel art** | Run local 2× and 4× Real-ESRGAN with a comparison slider. For pixel art, use exact nearest-neighbor scaling, cleanEdge, xBR or Scale2x. Export lossless PNG or WebP, or keep animation in GIFs. |
-| **Inspect and find** | Check media properties with FFprobe. Use Word Finder to find words in YouTube transcripts and copy timestamps. |
+| **Inspect and find** | Check media properties with FFprobe. Use Word Finder to search words or exact phrases across multiple local video or audio clips and YouTube transcripts. Preview matches and copy word-level timestamps. |
 | **Download from a link** | Save supported videos as MP4 or MP3. Choose quality and frame rate for video. Download only media you own or have permission to save. |
 
-AI models run locally. A compatible GPU can accelerate supported operations; CPU fallback is available. The AI upscaler and the non-AI pixel art scaler are separate tools.
+AI models run locally. A compatible GPU can accelerate supported operations; CPU fallback is available. Word Finder uses NVIDIA CUDA when available and falls back to CPU. Its GPU mode needs the compatible CUDA 12 cuBLAS and cuDNN 9 libraries; they are not bundled. The AI upscaler and the non-AI pixel art scaler are separate tools.
 
 ## System requirements
 
 - Windows 10 or 11, x64, with a modern browser.
-- Internet for installation, update checks, and tools that fetch online media. Local conversion and AI tools can run offline after installation.
+- Internet for installation, update checks, and tools that fetch online media. Local conversion and AI tools work offline after installation.
 - Free disk space for the installed tools and models, temporary files, and your exports. Large files and 4× upscaling need more working space.
 - A compatible DirectX 12 GPU is optional for local AI acceleration. Model processing can take longer on CPU.
 
 ## Updates
 
-Converter O’Matic checks for a newer stable release when it opens. To check again, open **settings → check for updates**. If an update is available, review the notes and download size, then choose **update now** or **later**. The app verifies the update before installing it and leaves your separate user data alone.
+Once the app is visible, Converter O'Matic quietly checks for a newer stable release. If one is available, a small button fades in at the bottom right. Open it to review the release notes and download size, then choose **update now** or **later**. You can also check manually under **settings → check for updates**. The app verifies the update before installing it and leaves your separate user data alone.
 
 This repository hosts packaged releases and documentation only. Development source and history are kept separately.
 

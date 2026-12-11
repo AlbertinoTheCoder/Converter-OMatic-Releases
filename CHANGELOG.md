@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+- Import multiple local video and audio clips into Word Finder alongside YouTube links.
+- Search for words and exact phrases, preview each match, and copy its timestamp. Speech recognition timestamps are estimates.
+- Transcribe on your PC with optional CUDA acceleration and CPU fallback. Completed transcripts are cached locally; active transcription shows progress and can be cancelled.
+- Check for updates after the app is visible. A small bottom-right button fades in only when there is a new release. The manual check stays in Settings.
+
 ## 1.0.1
 
 - Load saved preferences without running hardware diagnostics on app launch.
